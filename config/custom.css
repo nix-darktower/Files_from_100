@@ -1,0 +1,247 @@
+/* css/custom.css */
+
+/* Remove borders only; keep module backgrounds available unless overridden */
+.region {
+  border: none !important;
+}
+
+.region .module {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Tighten global margins/padding */
+:root {
+  --gap-body-top: 0px;
+  --gap-body-right: 0px;
+  --gap-body-bottom: 0px;
+  --gap-body-left: 0px;
+  --gap-modules: 0px;
+}
+
+/* Constrain fullscreen_below region to left 1/3 for Wallpaper */
+.region.fullscreen.below {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;      /* 33.333vw */
+  height: 100% !important;
+  max-width: 33.333vw !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 0 !important; /* stay behind normal regions */
+}
+
+/* Show mouse cursor again */
+html {
+  cursor: auto;
+}
+
+body {
+  cursor: default;
+}
+
+/* LEFT PANEL: top_left and bottom_left together act as the left 1/3 */
+.region.top.left,
+.region.bottom.left {
+  width: 33vw;
+  max-width: 33vw;
+  left: 0;
+  text-align: left;
+}
+
+/* Top-left occupies upper part */
+.region.top.left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 75vh;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+/* Bottom-left occupies lower part */
+.region.bottom.left {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 25vh;
+  margin: 0;
+  max-width: 33.333vw !important;
+  overflow: hidden !important;
+  padding: 0 0 20px 20px;
+  z-index: 5;
+}
+
+/* Wallpaper fills the top-left panel and stays behind */
+/*
+.region.top.left .module.MMM-Wallpaper {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 33vw;
+ /* height: 100vh;
+  z-index: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+*/
+/* MMM-Wallpaper inside fullscreen_below, confined to left third */
+.region.fullscreen.below .module.MMM-Wallpaper {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;   /* 100% of the 33.333vw region */
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 0 !important;
+}
+
+/* If MMM-Wallpaper uses an inner div/image for the photo */
+.region.fullscreen.below .module.MMM-Wallpaper * {
+  width: 100% !important;
+  height: 100% !important;
+
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+
+  object-fit: contain !important;
+  object-position:center center !important;
+}
+
+/* Clock sits over wallpaper in upper-left */
+.region.top.left .module.clock {
+  position: absolute !important;
+  top: 20px;
+  left: 20px;
+  z-index: 6 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* Todoist attached under the clock/date */
+.region.top.left .module.MMM-Todoist {
+  position: absolute !important;
+  top: 135px !important;   /* adjust to match your clock height */
+  left: 20px !important;
+  width: calc(33vw - 40px);
+  z-index: 6 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-align: left;
+}
+
+.region.top.left .module.MMM-Todoist .small {
+  font-size: 14px !important;
+  line-height: 18px !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-word !important;
+}
+
+/* Weather lives in bottom-left and sits in front of wallpaper */
+.region.bottom.left .module.MMM-OneCallWeather {
+  position: absolute !important;
+  left: 20px !important;
+  bottom: 20px !important;
+  top: auto !important;
+  width: calc(33vw - 40px);
+  z-index: 10 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-align: left;
+}
+
+.region.bottom.left .module.MMM-OneCallWeather,
+.region.bottom.left .module.MMM-OneCallWeather * {
+  background: transparent !important;
+}
+
+/* RIGHT PANEL: top 2/3 for calendar */
+.region.top.right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 65.5vw;
+  max-width: 65.5vw;
+  height: 90vh;
+  margin: 0;
+  padding: 20px 20px 20px 20px;
+  z-index: 5;
+  text-align: left;
+}
+
+/* Calendar fills that area */
+.region.top.right .module.calendar {
+  position: absolute !important;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  width: calc(67vw - 40px);
+  z-index: 6 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.region.top.right .module.MMM-CalendarExt3 {
+  position: absolute !important;
+  top: 20px !important;
+  left: 10px !important;
+  right: 5px !important;
+  width: auto !important;
+  z-index: 6 !important;
+  margin: 0 !important;
+/*  background: transparent !important; */
+background: rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  padding: 10px 15px 15px 15px;
+}
+
+.CX3 {
+  --cellheaderheight: 40px;
+  --cellfooterheight: 120px;
+  --eventheight: 100px;
+  --totalheight: calc(var(--eventheight) * var(--maxeventlines));
+  --celllinecolor: transparent;
+  --cellbgcolor: transparent;
+  font-size: 22px;
+  --defaultcolor: #ffffff;
+}
+
+.CX3 .cw {
+  visibility: hidden;
+}
+
+/* Filled red circle for today's date in MMM-CalendarExt3 */
+.CX3 .today .cellDate .dateParts.day {
+  display: inline-block;
+  box-sizing: border-box;
+  text-align: center;
+
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+
+  border-radius: 50%;
+  background: #d32f2f;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Page dots */
+.MMM-page-indicator {
+  padding-bottom: 10px;
+  z-index: 1000;
+}
+
+.MMM-page-indicator .indicator {
+  margin: 0 8px;
+  transform: scale(1.2);
+}
